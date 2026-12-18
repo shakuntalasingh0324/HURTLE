@@ -1,0 +1,379 @@
+
+/* ============================= */
+/* MAIN PAGE */
+/* ============================= */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d9f5a8;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* ============================= */
+/* MAIN LOGIN CARD */
+/* ============================= */
+
+.login-card {
+  width: 950px;
+  min-height: 560px;
+  display: flex;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================= */
+/* LEFT LOGIN SECTION */
+/* ============================= */
+
+.login-section {
+  width: 50%;
+  padding: 55px 50px;
+  box-sizing: border-box;
+  background: #fffdf3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ============================= */
+/* HURTLE BRAND */
+/* ============================= */
+
+.brand {
+  margin-bottom: 35px;
+}
+
+.hurtle-logo {
+  width: 280px;
+  height: auto;
+  display: block;
+}
+
+/* ============================= */
+/* FORM */
+/* ============================= */
+
+form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+/* ============================= */
+/* LABEL */
+/* ============================= */
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============================= */
+/* INPUT */
+/* ============================= */
+
+input {
+  width: 100%;
+  height: 44px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #8bcf45;
+  box-shadow: 0 0 5px rgba(139, 207, 69, 0.25);
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+/* ============================= */
+/* ERROR */
+/* ============================= */
+
+.error small {
+  color: red;
+  font-size: 12px;
+}
+
+.login-error {
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+/* ============================= */
+/* CUSTOMER LOGIN BUTTON */
+/* ============================= */
+
+button {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  background: #91d343;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button span {
+  margin-left: 8px;
+  font-size: 18px;
+}
+
+button:hover:not(:disabled) {
+  background: #78be31;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ============================= */
+/* OR SECTION */
+/* ============================= */
+
+.or-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+}
+
+.or-section span {
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.or-section p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* ============================= */
+/* REGISTER LINK */
+/* ============================= */
+
+.register-link {
+  text-align: center;
+  margin: 0;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: #555;
+  font-size: 13px;
+}
+
+.register-link a {
+  color: #73b936;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* ============================= */
+/* OWNER LOGIN BUTTON */
+/* ============================= */
+
+.owner-login-section {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.owner-login-btn {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid #73b936;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #26734d;
+
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.owner-login-btn:hover {
+  background: #91d343;
+  color: white;
+  box-shadow: 0 4px 10px rgba(115, 185, 54, 0.2);
+}
+
+.owner-icon {
+  font-size: 18px;
+}
+
+.owner-arrow {
+  font-size: 20px;
+  transition: transform 0.25s ease;
+}
+
+.owner-login-btn:hover .owner-arrow {
+  transform: translateX(4px);
+}
+
+/* ============================= */
+/* RIGHT CAR SECTION */
+/* ============================= */
+
+.car-section {
+  width: 50%;
+  position: relative;
+  overflow: hidden;
+  background: #aee866;
+}
+
+/* ============================= */
+/* BACKGROUND CIRCLE */
+/* ============================= */
+
+.car-background-circle {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: rgba(224, 248, 184, 0.65);
+  top: -130px;
+  right: -120px;
+  z-index: 0;
+}
+
+/* ============================= */
+/* RIGHT SIDE HURTLE TEXT */
+/* ============================= */
+
+.car-content {
+  position: absolute;
+  bottom: 30px;
+  left: 250px;
+  z-index: 3;
+}
+
+.car-content h2 {
+  margin: 0;
+  color: white;
+  font-size: 34px;
+  letter-spacing: 5px;
+}
+
+.car-content p {
+  margin-top: 5px;
+  color: white;
+  font-size: 14px;
+}
+
+/* ============================= */
+/* CAR IMAGE */
+/* ============================= */
+
+.car-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+/* ============================= */
+/* FORGOT PASSWORD LINK */
+/* ============================= */
+
+.forgot-password-link {
+  text-align: right;
+  margin-top: -10px;
+  margin-bottom: 18px;
+}
+
+.forgot-password-link a,
+.forgot-password-link a:visited,
+.forgot-password-link a:active,
+.forgot-password-link a:focus {
+  color: #26734d !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forgot-password-link a:hover {
+  color: #174b32 !important;
+  text-decoration: underline;
+}
+
+/* ============================= */
+/* MOBILE / SMALL SCREEN */
+/* ============================= */
+
+@media (max-width: 750px) {
+
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-card {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .login-section {
+    width: 100%;
+    padding: 40px 30px;
+  }
+
+  .car-section {
+    width: 100%;
+    min-height: 300px;
+  }
+
+  .car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hurtle-logo {
+    width: 240px;
+  }
+
+}

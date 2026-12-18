@@ -1,0 +1,175 @@
+
+.owner-login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #d9f5a8;
+  padding: 30px 15px;
+  box-sizing: border-box;
+  font-family: Georgia, serif;
+}
+
+.owner-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fffcf1;
+  padding: 35px 32px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-header img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.login-header h1 {
+  color: #173f2c;
+  font-size: 25px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.login-header p {
+  color: #555;
+  font-size: 13px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  color: #222;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  height: 43px;
+  padding: 10px 12px;
+  background: #e8f0ff;
+  border: 1px solid #cbd3df;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #8bd33f;
+  box-shadow: 0 0 0 2px rgba(139, 211, 63, 0.15);
+}
+
+.error-message {
+  color: #d93025;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.owner-login-card button {
+  width: 100%;
+  height: 43px;
+  border: none;
+  border-radius: 5px;
+  background: #8bd33f;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.owner-login-card button:hover {
+  background: #78bd32;
+}
+
+.owner-login-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.back-login {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.back-login a {
+  color: #087c4a;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.back-login a:hover {
+  text-decoration: underline;
+}
+
+.footer-text {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  margin-top: 28px;
+}
+
+@media (max-width: 480px) {
+  .owner-login-card {
+    padding: 28px 22px;
+  }
+}
+/* REGISTER LINK */
+.register-link {
+  text-align: center;
+  color: #555555;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #5fa82d;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* BACK TO CUSTOMER LOGIN */
+.back-login {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.back-login a {
+  color: #5fa82d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back-login a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+.footer-text {
+  text-align: center;
+  color: #829184;
+  font-size: 12px;
+  margin-top: 22px;
+}

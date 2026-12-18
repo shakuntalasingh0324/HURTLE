@@ -1,0 +1,102 @@
+
+<div class="login-page">
+
+	<div class="login-card">
+
+		<!-- LEFT SIDE: LOGIN FORM -->
+		<div class="login-section">
+
+			<!-- Hurtle Logo -->
+			<div class="brand">
+				<img src="assets/hurtle-logo.png" alt="Hurtle Logo"
+					class="hurtle-logo" />
+			</div>
+
+			<h2>Welcome Back!</h2>
+			<p class="subtitle">Login to continue your journey</p>
+
+			<form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+
+				<!-- Mobile Number -->
+				<div class="form-group">
+					<label for="username">Mobile Number</label> <input type="text"
+						id="username" name="username"
+						placeholder="Enter your mobile number"
+						[(ngModel)]="loginData.username" #username="ngModel" required />
+
+					<div class="error">
+						<small *ngIf="username.invalid && username.touched">
+							Mobile number is required. </small>
+					</div>
+				</div>
+
+				<!-- Password -->
+				<div class="form-group">
+					<label for="password">Password</label> <input type="password"
+						id="password" name="password" placeholder="Enter your password"
+						[(ngModel)]="loginData.password" #password="ngModel" required />
+
+					<div class="error">
+						<small *ngIf="password.invalid && password.touched">
+							Password is required. </small>
+					</div>
+				</div>
+
+				<!-- Forgot Password -->
+				<div class="forgot-password-link">
+					<a routerLink="/forgot-password" class="forgot-password">
+						Forgot Password? </a>
+				</div>
+
+				<!-- Backend Login Error -->
+				<div class="login-error" *ngIf="loginError">
+					<small>{{ loginError }}</small>
+				</div>
+
+				<!-- Customer Login Button -->
+				<button type="submit" [disabled]="isLoading">
+					{{ isLoading ? 'Logging in...' : 'Login' }} <span
+						*ngIf="!isLoading">→</span>
+				</button>
+
+			</form>
+
+			<!-- OR Section -->
+			<div class="or-section">
+				<span></span>
+				<p>OR</p>
+				<span></span>
+			</div>
+
+			<!-- Registration Link -->
+			<p class="register-link">
+				Don't have an account? <a routerLink="/registration">Register
+					Now</a>
+			</p>
+
+			<!-- Owner Login Button -->
+			<div class="owner-login-section">
+				<a routerLink="/owner-login" class="owner-login-btn"> <span
+					class="owner-icon">♟</span> Owner Login <span class="owner-arrow">→</span>
+				</a>
+			</div>
+
+		</div>
+
+		<!-- RIGHT SIDE: CAR IMAGE -->
+		<div class="car-section">
+
+			<div class="car-background-circle"></div>
+
+			<img src="assets/car.jpg" alt="Rental Car" class="car-image" />
+
+			<div class="car-content">
+				<h2>HURTLE</h2>
+				<p>Drive Your Dreams</p>
+			</div>
+
+		</div>
+
+	</div>
+
+</div>

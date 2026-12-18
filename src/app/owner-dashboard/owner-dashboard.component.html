@@ -1,0 +1,307 @@
+
+<div class="owner-dashboard">
+
+<!-- TOP NAVIGATION -->
+<header class="dashboard-topbar">
+  <a routerLink="/owner-dashboard" class="dashboard-logo">
+    <img src="assets/hurtle-logo.png" alt="HURTLE Logo">
+  </a>
+
+  <button class="logout-btn" type="button" (click)="logoutOwner()">
+    ↪ Logout
+  </button>
+</header>
+
+  <!-- WELCOME BANNER -->
+	<section class="welcome-banner">
+		<div class="welcome-content">
+			<span class="welcome-line"></span>
+			<h1>Welcome</h1>
+			<p>Manage your cars and booking requests here.</p>
+		</div>
+
+         <div class="welcome-image">
+         <img src="assets/hurtle-hero-artwork.png"
+         alt="HURTLE Car">
+         </div>
+         
+	</section>
+	
+	<!-- SUMMARY CARDS -->
+  <section class="summary-cards">
+
+		<div class="summary-card">
+			<div class="summary-icon car-summary-icon">ō͡≡o˞̶</div>
+			<div>
+				<p>Total Cars</p>
+				<h2>{{ cars.length }}</h2>
+			</div>
+		</div>
+
+		<div class="summary-card">
+      <div class="summary-icon"> ✓</div>
+      <div>
+        <p>Available Cars</p>
+        <h2>{{ getAvailableCarsCount() }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">▦</div>
+      <div>
+        <p>Pending Bookings</p>
+        <h2>{{ getPendingBookingsCount() }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">₹</div>
+      <div>
+        <p>Total Earnings</p>
+        <h2>{{ getTotalEarnings() | currency:'INR':'symbol':'1.0-0' }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MY CARS -->
+  <section class="cars-section">
+
+    <div class="section-heading">
+      <h2> My Cars</h2>
+      
+			<button type="button" class="add-car-btn" routerLink="/owner-add-car">
+				<span>+</span> Add New Car
+			</button>
+			</div>
+
+			<p class="loading-message" *ngIf="loadingCars">
+      Loading your cars...
+    </p>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <div
+      class="cars-container"
+      *ngIf="!loadingCars && !errorMessage">
+
+      <div class="car-item" *ngFor="let car of cars">
+
+        <!-- THREE-DOT MENU -->
+        <div class="car-menu">
+
+          <button
+            type="button"
+            class="car-menu-btn"
+            (click)="toggleCarMenu(car.carId)">
+            ⋮
+          </button>
+
+          <div
+            class="car-menu-dropdown"
+            *ngIf="selectedCarId === car.carId">
+
+            <button
+              type="button"
+              class="remove-car-btn"
+              [disabled]="removingCar"
+              (click)="removeCar(car.carId)">
+
+              {{ removingCar ? 'Removing...' : 'Remove Car' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- CAR IMAGE -->
+        <div class="car-image-placeholder">
+
+          <img
+            *ngIf="car.imageUrl"
+            [src]="car.imageUrl"
+            [alt]="car.brandName + ' ' + car.carName"
+            (error)="onCarImageError($event, car)"
+          />
+
+          <span *ngIf="!car.imageUrl">
+            🚘
+          </span>
+
+        </div>
+
+        <!-- CAR INFORMATION -->
+        <div class="car-info">
+
+          <h3>{{ car.brandName }} {{ car.carName }}</h3>
+
+          <p>
+            🚘 {{ car.carType }}
+            &nbsp; | &nbsp; {{ car.engineType }}
+            &nbsp; | &nbsp; {{ car.transmission }}
+          </p>
+
+          <p>{{ car.sittingArrangement }}</p>
+
+          <p>
+            <strong>
+              {{ car.rentalPrice | currency:'INR':'symbol':'1.0-0' }}
+            </strong>
+            / day
+          </p>
+
+        </div>
+
+        <!-- AVAILABILITY -->
+        <span
+          class="availability"
+          [ngClass]="car.available ? 'available' : 'unavailable'">
+
+          {{ car.available ? '✓ Available' : '✕ Not Available' }}
+
+        </span>
+
+      </div>
+
+      <!-- NO CARS -->
+      <p class="no-cars-message" *ngIf="cars.length === 0">
+        You haven't added any cars yet.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- BOOKING REQUESTS -->
+  <section class="booking-section">
+
+    <div class="section-heading">
+
+      <h2>▦ Booking Requests</h2>
+
+      <a
+        routerLink="/owner-bookings"
+        class="view-bookings">
+        View All Bookings →
+      </a>
+
+    </div>
+
+    <!-- LOADING -->
+    <p class="loading-message" *ngIf="loadingBookings">
+      Loading booking requests...
+    </p>
+
+    <!-- ERROR -->
+    <p class="error-message" *ngIf="bookingErrorMessage">
+      {{ bookingErrorMessage }}
+    </p>
+
+    <!-- SUCCESS MESSAGE -->
+    <p class="success-message" *ngIf="bookingActionMessage">
+      {{ bookingActionMessage }}
+    </p>
+
+    <div
+      class="table-container"
+      *ngIf="!loadingBookings && !bookingErrorMessage">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer Name</th>
+            <th>Car Name</th>
+            <th>Pickup Date</th>
+            <th>Return Date</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let booking of bookings">
+
+            <td>#{{ booking.bookingId }}</td>
+
+            <td>{{ booking.customerName }}</td>
+
+            <td>
+              {{ booking.brandName }} {{ booking.carName }}
+            </td>
+
+            <td>{{ formatDate(booking.pickupDate) }}</td>
+
+            <td>{{ formatDate(booking.returnDate) }}</td>
+
+            <td>
+              {{ booking.totalPrice | currency:'INR':'symbol':'1.0-0' }}
+            </td>
+
+            <td>
+              <span class="booking-status">
+                {{ booking.bookingStatus }}
+              </span>
+            </td>
+
+            <td class="action-buttons">
+
+              <ng-container
+                *ngIf="booking.bookingStatus === 'PENDING'; else noActions">
+
+                <button
+                  class="approve-btn"
+                  type="button"
+                  (click)="confirmBooking(booking.bookingId)">
+                  ✓ Confirm
+                </button>
+
+                <button
+                  class="reject-btn"
+                  type="button"
+                  (click)="rejectBooking(booking.bookingId)">
+                  ✕ Reject
+                </button>
+
+              </ng-container>
+
+              <ng-template #noActions>
+                <span class="no-action-text">—</span>
+              </ng-template>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="bookings.length === 0">
+            <td colspan="8" class="no-cars-message">
+              No booking requests found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="dashboard-footer">
+
+    <span></span>
+
+    <p>HURTLE — Drive Your Dreams, Explore More.</p>
+
+    <span></span>
+
+  </footer>
+
+</div>

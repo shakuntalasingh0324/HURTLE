@@ -1,0 +1,98 @@
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+form {
+  width: 400px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   MOBILE NUMBER
+   ========================= */
+
+.mobile-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.country-part {
+  text-align: center;
+}
+
+.country-box {
+  height: 34px;
+  min-width: 42px;
+  padding: 7px 10px;
+  box-sizing: border-box;
+
+  border: 1px solid #aaa;
+  border-radius: 4px;
+
+  font-weight: bold;
+  text-align: center;
+}
+
+.phone-part {
+  flex: 1;
+  text-align: center;
+}
+
+.phone-part input {
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+}
+
+.mobile-container small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #333;
+}
+
+
+/* =========================
+   ERROR MESSAGE
+   ========================= */
+
+.error small {
+  color:red;
+  font-size: 12px;
+}
+
+
+/* =========================
+   REGISTER BUTTON
+   ========================= */
+
+button {
+  width: 100%;
+  padding: 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

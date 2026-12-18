@@ -1,0 +1,82 @@
+
+<div class="home-page">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a routerLink="/home" class="brand">
+      <img src="assets/hurtle-logo.png" alt="HURTLE Logo">
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/home" class="active">Home</a>
+      <a routerLink="/cars">Cars</a>
+      <a routerLink="/my-bookings">My Bookings</a>
+      <a routerLink="/profile">Profile</a>
+      <a routerLink="/profile" class="user-icon" aria-label="My profile">
+        <span>👤</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="hero-card">
+
+    <section class="hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          YOUR JOURNEY STARTS HERE
+          <span></span>
+        </p>
+
+        <h1>Find Your<br>Perfect Ride</h1>
+
+        <p class="hero-description">
+          Explore a wide range of reliable and comfortable cars
+          for your next journey. Simple booking, smooth rides.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="assets/home-car.png"
+          alt="Car ready for your next journey">
+      </div>
+    </section>
+
+    <!-- Car Search Panel -->
+    <section class="search-panel">
+      <div class="search-field">
+        <label for="pickup">Pickup Location</label>
+        <div class="input-wrapper">
+          <span class="location-icon">●</span>
+          <input
+            id="pickup"
+            type="text"
+            placeholder="Enter city, location or airport"
+            [(ngModel)]="pickupLocation">
+        </div>
+      </div>
+
+      <div class="search-field">
+        <label for="destination">Destination</label>
+        <div class="input-wrapper">
+          <span class="location-icon">●</span>
+          <input
+            id="destination"
+            type="text"
+            placeholder="Enter city, location or airport"
+            [(ngModel)]="destination">
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="search-button"
+        (click)="searchCars()">
+        <span class="search-icon">⌕</span>
+        Search Cars
+      </button>
+    </section>
+
+  </main>
+</div>

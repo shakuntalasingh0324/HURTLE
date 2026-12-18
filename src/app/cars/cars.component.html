@@ -1,0 +1,575 @@
+
+<div class="cars-page">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="top-nav">
+    <a routerLink="/home" class="brand">
+      <img src="assets/hurtle-logo.png" alt="HURTLE">
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/home">Home</a>
+      <a routerLink="/cars" class="active">Cars</a>
+      <a routerLink="/my-bookings">My Bookings</a>
+      <a routerLink="/profile">Profile</a>
+    </div>
+
+    <a routerLink="/profile" class="profile-icon" aria-label="Profile">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"></path>
+        <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"></path>
+      </svg>
+    </a>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        EXPLORE OUR COLLECTION
+        <span></span>
+      </p>
+
+      <h1>
+        Find Your <strong>Perfect Ride.</strong>
+      </h1>
+
+      <p class="hero-description">
+        Discover comfort, style and performance.
+        Your next journey starts here.
+      </p>
+    </div>
+
+    <div class="hero-decoration">
+      <img
+        src="assets/hurtle-hero-artwork.png"
+        alt="HURTLE car collection"
+        class="hero-car-image"
+      >
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-layout">
+
+    <!-- LEFT: CAR CATALOGUE -->
+    <section class="catalog-panel">
+
+      <div class="catalog-heading">
+        <div>
+          <h2>Our Cars</h2>
+          <p>Choose the perfect car for your journey.</p>
+        </div>
+
+        <div class="availability">
+          <span class="availability-icon">●</span>
+          {{ filteredCars.length }} Cars Available
+        </div>
+      </div>
+
+      <!-- SEARCH AND FILTER -->
+      <div class="filters">
+
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="text"
+            placeholder="Search cars, brands or models..."
+            [(ngModel)]="searchText"
+            (ngModelChange)="updateSelection()"
+          >
+        </div>
+
+        <div class="select-wrapper">
+          <select
+            [(ngModel)]="selectedType"
+            (ngModelChange)="updateSelection()"
+          >
+            <option
+              *ngFor="let type of carTypes"
+              [value]="type"
+            >
+              {{ type === 'All' ? 'All Car Types' : type }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- LOADING -->
+      <div class="loading-message" *ngIf="loading">
+        Loading available cars...
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- CAR GRID -->
+      <div class="car-grid" *ngIf="!loading && !errorMessage">
+
+        <div
+          class="car-card"
+          *ngFor="let car of filteredCars"
+          [class.selected-card]="selectedCar?.carId === car.carId"
+          (click)="viewDetails(car)"
+        >
+
+          <!-- CAR IMAGE -->
+          <div class="car-photo">
+            <span class="type-badge">
+              {{ car.carType }}
+            </span>
+
+            <img
+              [src]="car.imagePath"
+              [alt]="car.carName"
+              (error)="onImageError($event, car)"
+            >
+          </div>
+
+          <!-- CAR INFORMATION -->
+          <div class="car-card-body">
+
+            <div class="car-title-row">
+              <div>
+                <p class="brand-name">
+                  {{ car.brandName }}
+                </p>
+
+                <h3>{{ car.carName }}</h3>
+              </div>
+
+              <span class="fuel-pill">
+                {{ car.engineType }}
+              </span>
+            </div>
+
+            <div class="quick-specs">
+              <span>👥 {{ car.sittingArrangement }} Seats</span>
+              <span>⚙ {{ car.transmission }}</span>
+            </div>
+
+            <div class="card-bottom">
+
+              <div class="price">
+                ₹{{ car.rentalPrice | number:'1.0-0' }}
+                <small>/ day</small>
+                <p>Starting price</p>
+              </div>
+
+              <button
+                type="button"
+                class="details-button"
+                (click)="viewDetails(car); $event.stopPropagation()"
+              >
+                View Details
+              </button>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div
+        class="empty-state"
+        *ngIf="!loading && !errorMessage && filteredCars.length === 0"
+      >
+        <h3>No Cars Found</h3>
+        <p>Try changing your search or car type.</p>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: CAR DETAILS -->
+    <aside class="details-panel">
+
+      <ng-container *ngIf="selectedCar as car">
+
+        <button
+          type="button"
+          class="close-icon"
+          (click)="closeDetails()"
+          aria-label="Close car details"
+        >
+          ×
+        </button>
+
+        <!-- CAR IMAGE AND SUMMARY -->
+        <div class="detail-top">
+
+          <div class="detail-image">
+            <img
+              [src]="car.imagePath"
+              [alt]="car.carName"
+              (error)="onImageError($event, car)"
+            >
+          </div>
+
+          <div class="detail-summary">
+
+            <span class="detail-type-badge">
+              {{ car.carType }}
+            </span>
+
+            <p class="detail-brand">
+              {{ car.brandName }}
+            </p>
+
+            <h2>{{ car.carName }}</h2>
+
+            <div class="detail-price">
+              ₹{{ car.rentalPrice | number:'1.0-0' }}
+              <small>/ day</small>
+            </div>
+
+            <p class="price-caption">
+              Rental price per day
+            </p>
+
+            <div class="detail-quick-specs">
+              <span>👥 {{ car.sittingArrangement }} Seats</span>
+              <span>⚙ {{ car.transmission }}</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="details-divider"></div>
+
+        <!-- CAR SPECIFICATIONS -->
+        <h3 class="details-heading">
+          Car Details
+        </h3>
+
+        <div class="spec-grid">
+
+          <div class="spec-item">
+            <span class="spec-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 17h14l-1.5-7h-11L5 17Z"/>
+                <path d="M7 10l1.5-3h7L17 10"/>
+                <circle cx="7.5" cy="17.5" r="1.5"/>
+                <circle cx="16.5" cy="17.5" r="1.5"/>
+              </svg>
+            </span>
+
+            <div>
+              <p>Car Type</p>
+              <strong>{{ car.carType }}</strong>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <span class="spec-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3"/>
+                <circle cx="17" cy="9" r="2.5"/>
+                <path d="M3 19c0-3.2 2.5-5 6-5s6 1.8 6 5"/>
+                <path d="M15 14c3.5-.5 6 1.2 6 4"/>
+              </svg>
+            </span>
+
+            <div>
+              <p>Seating Arrangement</p>
+              <strong>{{ car.sittingArrangement }}</strong>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <span class="spec-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 4h10v16H7z"/>
+                <path d="M10 7h4"/>
+                <path d="M10 17h4"/>
+                <path d="M12 10v4"/>
+                <path d="M10 12h4"/>
+              </svg>
+            </span>
+
+            <div>
+              <p>Engine Type</p>
+              <strong>{{ car.engineType }}</strong>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <span class="spec-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8"/>
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M12 2v3"/>
+                <path d="M12 19v3"/>
+                <path d="m4.9 4.9 2.1 2.1"/>
+                <path d="m17 17 2.1 2.1"/>
+                <path d="M2 12h3"/>
+                <path d="M19 12h3"/>
+              </svg>
+            </span>
+
+            <div>
+              <p>Transmission</p>
+              <strong>{{ car.transmission }}</strong>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <span class="spec-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 13h18l-2-5H5l-2 5Z"/>
+                <path d="M5 13v4h14v-4"/>
+                <circle cx="7" cy="17" r="1.5"/>
+                <circle cx="17" cy="17" r="1.5"/>
+              </svg>
+            </span>
+
+            <div>
+              <p>Model Name</p>
+              <strong>{{ car.modelName }}</strong>
+            </div>
+          </div>
+
+          <div class="spec-item">
+            <span class="spec-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3 20 7v10l-8 4-8-4V7l8-4Z"/>
+                <path d="m8 10 4-2 4 2v4l-4 2-4-2v-4Z"/>
+              </svg>
+            </span>
+
+            <div>
+              <p>Brand Name</p>
+              <strong>{{ car.brandName }}</strong>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BOOK NOW -->
+        <button
+          type="button"
+          class="book-now-button"
+          (click)="openBookingPopup()"
+        >
+          Book Now →
+        </button>
+
+      </ng-container>
+
+      <!-- NO CAR SELECTED -->
+      <div class="no-selection" *ngIf="!selectedCar">
+        <h3>Select a Car</h3>
+        <p>
+          Choose a car from our collection to view its details
+          and book your next journey.
+        </p>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- BOOKING POPUP -->
+  <div
+    class="booking-overlay"
+    *ngIf="showBookingPopup && selectedCar"
+  >
+
+    <div class="booking-modal">
+
+      <ng-container *ngIf="selectedCar as car">
+
+        <!-- POPUP HEADER -->
+        <div class="booking-header">
+
+          <div>
+            <p class="booking-eyebrow">
+              HURTLE RESERVATIONS
+            </p>
+
+            <h2>Book Your Ride</h2>
+
+            <p class="booking-subtitle">
+              Just a few details before your journey begins.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="booking-close"
+            (click)="closeBookingPopup()"
+            [disabled]="bookingLoading"
+            aria-label="Close booking popup"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <!-- SELECTED CAR -->
+        <div class="booking-car">
+
+          <img
+            [src]="car.imagePath"
+            [alt]="car.carName"
+            (error)="onImageError($event, car)"
+          >
+
+          <div>
+            <span class="booking-car-type">
+              {{ car.carType }}
+            </span>
+
+            <h3>{{ car.carName }}</h3>
+
+            <p>
+              {{ car.brandName }} · {{ car.modelName }}
+            </p>
+
+            <strong>
+              ₹{{ car.rentalPrice | number:'1.0-0' }} / day
+            </strong>
+          </div>
+
+        </div>
+
+        <!-- BOOKING FORM -->
+        <form
+          class="booking-form"
+          #bookingForm="ngForm"
+          (ngSubmit)="confirmBooking()"
+          *ngIf="!bookingSuccess"
+        >
+
+          <div class="booking-date-grid">
+
+            <div class="booking-field">
+              <label for="pickupDate">
+                Pickup Date
+              </label>
+
+              <input
+                type="date"
+                id="pickupDate"
+                name="pickupDate"
+                [(ngModel)]="pickupDate"
+                [min]="todayDate"
+                (ngModelChange)="onPickupDateChange()"
+                required
+              >
+            </div>
+
+            <div class="booking-field">
+              <label for="returnDate">
+                Return Date
+              </label>
+
+              <input
+                type="date"
+                id="returnDate"
+                name="returnDate"
+                [(ngModel)]="returnDate"
+                [min]="minimumReturnDate"
+                required
+              >
+            </div>
+
+          </div>
+
+          <!-- PRICE SUMMARY -->
+          <div class="booking-summary">
+
+            <div class="summary-row">
+              <span>Rental Price</span>
+              <strong>
+                ₹{{ car.rentalPrice | number:'1.0-0' }} / day
+              </strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Rental Days</span>
+              <strong>{{ rentalDays }}</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row total-row">
+              <span>Estimated Total</span>
+              <strong>
+                ₹{{ estimatedTotal | number:'1.0-2' }}
+              </strong>
+            </div>
+
+          </div>
+
+          <p class="booking-note">
+            Final rental amount will be calculated and verified by the server.
+          </p>
+
+          <!-- ERROR MESSAGE -->
+          <div class="booking-error" *ngIf="bookingError">
+            {{ bookingError }}
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="booking-actions">
+
+            <button
+              type="button"
+              class="booking-cancel-button"
+              (click)="closeBookingPopup()"
+              [disabled]="bookingLoading"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="booking-confirm-button"
+              [disabled]="
+                bookingLoading ||
+                !bookingForm.valid ||
+                rentalDays <= 0
+              "
+            >
+              {{ bookingLoading ? 'Booking...' : 'Confirm Booking →' }}
+            </button>
+
+          </div>
+
+        </form>
+
+        <!-- BOOKING SUCCESS -->
+        <div class="booking-success" *ngIf="bookingSuccess">
+
+          <div class="success-icon">✓</div>
+
+          <h3>Booking Submitted!</h3>
+
+          <p>{{ bookingSuccess }}</p>
+
+          <button
+            type="button"
+            class="booking-confirm-button"
+            (click)="closeBookingPopup()"
+          >
+            Close
+          </button>
+
+        </div>
+
+      </ng-container>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    Your journey, your choice — HURTLE.
+  </footer>
+
+</div>

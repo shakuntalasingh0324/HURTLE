@@ -1,0 +1,63 @@
+
+<div class="owner-login-page">
+
+  <div class="owner-login-card">
+
+    <div class="login-header">
+      <img src="assets/hurtle-logo.png" alt="HURTLE Logo">
+
+      <h1>Owner Login</h1>
+      <p>Welcome back! Manage your cars and bookings.</p>
+    </div>
+
+    <form (ngSubmit)="loginOwner()" #ownerLoginForm="ngForm">
+
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number</label>
+
+        <input
+          type="tel"
+          id="phoneNumber"
+          name="phoneNumber"
+          [(ngModel)]="loginData.phoneNumber"
+          placeholder="Enter your phone number"
+          maxlength="10"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="loginData.password"
+          placeholder="Enter your password"
+          required>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="loading || ownerLoginForm.invalid">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <div class="back-login">
+      <a routerLink="/login">← Back to Customer Login</a>
+    </div>
+
+		<p class="register-link">
+			Don't have an account? <a routerLink="/owner-registration">Register
+				Now</a>
+		</p>
+
+		<p class="footer-text">HURTLE — Drive Your Dreams, Explore More.</p>
+
+  </div>
+
+</div>

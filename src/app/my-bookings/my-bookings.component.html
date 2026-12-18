@@ -1,0 +1,358 @@
+
+<div class="bookings-page">
+
+  <!-- NAVIGATION BAR -->
+  <nav class="top-nav">
+
+    <a routerLink="/home" class="brand">
+      <img src="assets/hurtle-logo.png" alt="HURTLE Logo">
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/home">Home</a>
+      <a routerLink="/cars">Cars</a>
+      <a routerLink="/my-bookings" class="active">My Bookings</a>
+      <a routerLink="/profile">Profile</a>
+
+      <a routerLink="/profile" class="profile-icon">
+        <span>●</span>
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+
+    <div class="hero-copy">
+
+      <p class="eyebrow">
+        MY BOOKINGS <span></span>
+      </p>
+
+      <h1>Your Bookings</h1>
+
+      <p class="hero-description">
+        View and manage your car rental bookings
+      </p>
+
+    </div>
+
+    <div class="hero-decoration">
+      <div class="hero-circle"></div>
+
+      <img
+        src="assets/hurtle-hero-artwork.png"
+        alt="HURTLE Car Illustration"
+        class="hero-car-art">
+    </div>
+
+  </section>
+
+  <!-- BOOKINGS SECTION -->
+  <section class="bookings-container">
+
+    <!-- LOADING -->
+    <div class="loading-message" *ngIf="loading">
+
+      <div class="loading-spinner"></div>
+
+      <p>Loading your bookings...</p>
+
+    </div>
+
+    <!-- ERROR -->
+    <div
+      class="error-message"
+      *ngIf="!loading && errorMessage">
+
+      <p>{{ errorMessage }}</p>
+
+      <button
+        type="button"
+        (click)="loadBookings()">
+        Try Again
+      </button>
+
+    </div>
+
+    <!-- BOOKING LIST -->
+    <div
+      class="booking-list"
+      *ngIf="!loading && !errorMessage && bookings.length > 0">
+
+      <div
+        class="booking-card"
+        *ngFor="let booking of bookings"
+        [class.cancelled-card]="booking.status === 'Cancelled'">
+
+        <!-- CAR IMAGE -->
+        <div class="booking-image">
+
+          <img
+            *ngIf="booking.carImage"
+            [src]="booking.carImage"
+            [alt]="booking.carName"
+            (error)="onImageError($event)">
+
+          <div
+            class="image-placeholder"
+            *ngIf="!booking.carImage">
+            <span>🚘</span>
+            <p>Image unavailable</p>
+          </div>
+
+        </div>
+
+        <!-- BOOKING INFORMATION -->
+        <div class="booking-information">
+
+          <h2>{{ booking.carName }}</h2>
+
+          <p>
+            <span class="info-icon">▦</span>
+            Booking Date :
+            <strong>{{ booking.bookingDate }}</strong>
+          </p>
+
+          <p>
+            <span class="info-icon">▦</span>
+            Pickup Date :
+            <strong>{{ booking.pickupDate }}</strong>
+          </p>
+
+          <p>
+            <span class="info-icon">▦</span>
+            Return Date :
+            <strong>{{ booking.returnDate }}</strong>
+          </p>
+
+          <p>
+            <span class="location-icon">●</span>
+            Pickup Location :
+            <strong>{{ booking.pickupLocation }}</strong>
+          </p>
+
+        </div>
+
+        <!-- BOOKING STATUS AND PRICE -->
+        <div class="booking-status">
+
+          <div
+            class="status-badge"
+            [ngClass]="booking.status.toLowerCase()">
+
+            <span>
+              {{ booking.status === 'Confirmed' ? '✓' :
+                 booking.status === 'Pending' ? '◷' :
+                 booking.status === 'Ongoing' ? '↻' :
+                 booking.status === 'Completed' ? '✓' : '✕' }}
+            </span>
+
+            {{ booking.status }}
+
+          </div>
+
+          <p class="booking-id">
+            Booking ID :
+            <strong>{{ booking.bookingId }}</strong>
+          </p>
+
+          <h2 class="booking-price">
+            ₹ {{ booking.amount | number:'1.0-0' }}
+          </h2>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="booking-actions">
+
+          <button
+            type="button"
+            class="view-button"
+            (click)="viewDetails(booking)">
+
+            <span>◉</span>
+            View Details
+
+          </button>
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="cancelBooking(booking)"
+            [disabled]="!canCancel(booking) ||
+                        cancellingBookingId === booking.bookingId">
+
+            <span>▣</span>
+
+            {{ cancellingBookingId === booking.bookingId
+                ? 'Cancelling...'
+                : canCancel(booking)
+                  ? 'Cancel Booking'
+                  : booking.status === 'Cancelled'
+                    ? 'Cancelled'
+                    : 'Not Cancellable' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div
+      class="empty-state"
+      *ngIf="!loading && !errorMessage && bookings.length === 0">
+
+      <div class="empty-icon">🚘</div>
+
+      <h2>No Bookings Yet</h2>
+
+      <p>
+        You haven't made any car rental bookings yet.
+      </p>
+
+      <a routerLink="/cars">
+        Explore Cars
+      </a>
+
+    </div>
+
+    <!-- ACTION MESSAGE -->
+    <div
+      class="action-message"
+      *ngIf="actionMessage">
+
+      {{ actionMessage }}
+
+    </div>
+
+    <!-- SUPPORT BAR -->
+    <div class="support-bar">
+
+      <div class="support-message">
+
+        <span class="support-info">i</span>
+
+        <p>
+          Need help? Contact our support team for any booking related queries.
+        </p>
+
+      </div>
+
+      <a
+        href="mailto:support@hurtle.com"
+        class="support-link">
+
+        <span>☏</span>
+        Support
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- BOOKING DETAILS POPUP -->
+  <div
+    class="modal-overlay"
+    *ngIf="selectedBooking"
+    (click)="closeDetails()">
+
+    <div
+      class="details-modal"
+      (click)="$event.stopPropagation()">
+
+      <button
+        type="button"
+        class="modal-close"
+        (click)="closeDetails()">
+        ×
+      </button>
+
+      <h2>Booking Details</h2>
+
+      <!-- MODAL CAR IMAGE -->
+      <img
+        *ngIf="selectedBooking.carImage"
+        [src]="selectedBooking.carImage"
+        [alt]="selectedBooking.carName"
+        (error)="onImageError($event)">
+
+      <div
+        class="image-placeholder"
+        *ngIf="!selectedBooking.carImage">
+
+        <span>🚘</span>
+        <p>Image unavailable</p>
+
+      </div>
+
+      <h3>{{ selectedBooking.carName }}</h3>
+
+      <p>
+        Booking ID:
+        <strong>{{ selectedBooking.bookingId }}</strong>
+      </p>
+
+      <p>
+        Booking Date:
+        {{ selectedBooking.bookingDate }}
+      </p>
+
+      <p>
+        Pickup Date:
+        {{ selectedBooking.pickupDate }}
+      </p>
+
+      <p>
+        Return Date:
+        {{ selectedBooking.returnDate }}
+      </p>
+
+      <p>
+        Pickup Location:
+        {{ selectedBooking.pickupLocation }}
+      </p>
+
+      <p>
+        Rental Days:
+        {{ selectedBooking.rentalDays }}
+      </p>
+
+      <p>
+        Price Per Day:
+        ₹ {{ selectedBooking.pricePerDay | number:'1.0-0' }}
+      </p>
+
+      <p>
+        Status:
+        <strong>{{ selectedBooking.status }}</strong>
+      </p>
+
+      <h3 class="modal-price">
+        ₹ {{ selectedBooking.amount | number:'1.0-0' }}
+      </h3>
+
+      <button
+        type="button"
+        class="close-modal-button"
+        (click)="closeDetails()">
+
+        Close Details
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    Your journey, your choice — HURTLE.
+  </footer>
+
+</div>

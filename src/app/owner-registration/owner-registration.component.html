@@ -1,0 +1,216 @@
+
+<div class="registration-page">
+
+  <div class="registration-card">
+
+    <!-- HURTLE LOGO -->
+    <div class="brand">
+
+      <img
+        src="assets/hurtle-logo.png"
+        alt="Hurtle Logo"
+        class="hurtle-logo">
+
+      <h1>Owner Registration</h1>
+      <p>Create your owner account</p>
+
+    </div>
+
+    <!-- OWNER REGISTRATION FORM -->
+    <form
+      #registrationForm="ngForm"
+      (ngSubmit)="registerOwner(registrationForm)">
+
+      <!-- OWNER NAME -->
+      <div class="form-group">
+
+        <label>Owner Name</label>
+
+        <input
+          type="text"
+          name="ownerName"
+          ngModel
+          required
+          pattern="[A-Za-z ]+"
+          #ownerName="ngModel"
+          placeholder="Enter owner name">
+
+        <div class="error"
+             *ngIf="ownerName.invalid && ownerName.touched">
+
+          <small *ngIf="ownerName.errors?.['required']">
+            Owner Name is required.
+          </small>
+
+          <small *ngIf="ownerName.errors?.['pattern']">
+            Owner Name should contain only alphabets.
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- PHONE NUMBER -->
+      <div class="form-group">
+
+        <label>Phone Number</label>
+
+        <div class="mobile-container">
+
+          <div class="country-box">+91</div>
+
+          <input
+            type="text"
+            name="phoneNumber"
+            ngModel
+            required
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            #phoneNumber="ngModel"
+            placeholder="Enter 10-digit phone number">
+
+        </div>
+
+        <div class="error"
+             *ngIf="phoneNumber.invalid && phoneNumber.touched">
+
+          <small *ngIf="phoneNumber.errors?.['required']">
+            Phone Number is required.
+          </small>
+
+          <small *ngIf="phoneNumber.errors?.['pattern']">
+            Enter a valid 10-digit phone number.
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+
+        <label>Email Address</label>
+
+        <input
+          type="email"
+          name="email"
+          ngModel
+          email
+          #email="ngModel"
+          placeholder="Enter email address">
+
+        <div class="error"
+             *ngIf="email.invalid && email.touched">
+
+          <small>
+            Enter a valid email address.
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          name="password"
+          ngModel
+          required
+          minlength="8"
+          pattern="^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$"
+          #password="ngModel"
+          placeholder="Create password">
+
+        <div class="error"
+             *ngIf="password.invalid && password.touched">
+
+          <small *ngIf="password.errors?.['required']">
+            Password is required.
+          </small>
+
+          <small *ngIf="password.errors?.['minlength']">
+            Password must contain at least 8 characters.
+          </small>
+
+          <small *ngIf="password.errors?.['pattern']">
+            Include a letter, number and special character.
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class="form-group">
+
+        <label>Confirm Password</label>
+
+        <input
+          type="password"
+          name="confirmPassword"
+          ngModel
+          required
+          #confirmPassword="ngModel"
+          placeholder="Confirm your password">
+
+        <div class="error"
+             *ngIf="confirmPassword.invalid && confirmPassword.touched">
+
+          <small *ngIf="confirmPassword.errors?.['required']">
+            Confirm Password is required.
+          </small>
+
+        </div>
+
+        <div class="error"
+             *ngIf="
+               confirmPassword.touched &&
+               registrationForm.value.password &&
+               registrationForm.value.confirmPassword &&
+               registrationForm.value.password !== registrationForm.value.confirmPassword
+             ">
+
+          <small>Passwords do not match.</small>
+
+        </div>
+
+      </div>
+
+      <!-- BACKEND ERROR MESSAGE -->
+      <div class="error" *ngIf="errorMessage">
+        <small>{{ errorMessage }}</small>
+      </div>
+
+      <!-- REGISTER BUTTON -->
+      <button
+        type="submit"
+        [disabled]="
+          loading ||
+          registrationForm.invalid ||
+          registrationForm.value.password !== registrationForm.value.confirmPassword
+        ">
+
+        {{ loading ? 'Registering...' : 'Register' }}
+
+        <span *ngIf="!loading">→</span>
+
+      </button>
+
+      <!-- LOGIN LINK -->
+      <p class="login-link">
+
+        Already registered?
+
+        <a routerLink="/owner-login">Login</a>
+
+      </p>
+
+    </form>
+
+  </div>
+
+</div>

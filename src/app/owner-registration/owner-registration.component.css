@@ -1,0 +1,213 @@
+
+/* PAGE BACKGROUND */
+.registration-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+
+  background: #d9f5a8;
+  position: relative;
+  overflow: hidden;
+}
+
+/* DECORATIVE BACKGROUND CIRCLES */
+.registration-page::before,
+.registration-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #caf18d;
+  z-index: 0;
+}
+
+.registration-page::before {
+  width: 350px;
+  height: 350px;
+  top: -100px;
+  left: -130px;
+}
+
+.registration-page::after {
+  width: 300px;
+  height: 300px;
+  bottom: -170px;
+  right: -100px;
+}
+
+/* REGISTRATION CARD */
+.registration-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 35px 40px;
+
+  background: #fffdf5;
+  border-radius: 12px;
+
+  box-shadow: 0 10px 30px rgba(53, 93, 59, 0.16);
+
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* BRAND SECTION */
+.brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.hurtle-logo {
+  width: 105px;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand h1 {
+  color: #5fa82d;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 12px 0 5px;
+}
+
+.brand p {
+  color: #829184;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* FORM GROUP */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  color: #263b26;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* INPUT FIELDS */
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+
+  border: 1px solid #d0d0d0;
+  border-radius: 5px;
+
+  background: #ffffff;
+  color: #354b38;
+
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input::placeholder {
+  color: #999999;
+}
+
+.form-group input:focus {
+  border-color: #85bd50;
+  box-shadow: 0 0 0 2px rgba(133, 189, 80, 0.15);
+}
+
+/* MOBILE NUMBER */
+.mobile-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.country-box {
+  min-width: 65px;
+  padding: 13px 10px;
+
+  text-align: center;
+  border: 1px solid #d0d0d0;
+  border-radius: 5px;
+
+  background: #ffffff;
+  color: #263b26;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ERROR MESSAGES */
+.error {
+  color: #d9534f;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.error small {
+  display: block;
+}
+
+/* REGISTER BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+
+  background: #c3e693;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 5px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  margin-top: 8px;
+  transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background: #acd875;
+}
+
+button:disabled {
+  background: #c3e693;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+button span {
+  margin-left: 8px;
+}
+
+/* LOGIN LINK */
+.login-link {
+  text-align: center;
+  color: #555555;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #5fa82d;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 480px) {
+  .registration-card {
+    padding: 28px 22px;
+  }
+
+  .brand h1 {
+    font-size: 23px;
+  }
+}

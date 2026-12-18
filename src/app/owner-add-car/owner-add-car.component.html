@@ -1,0 +1,192 @@
+
+<div class="add-car-page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div class="brand">
+      <h2>HURTLE</h2>
+      <span>DRIVE YOUR DREAMS</span>
+    </div>
+
+    <div class="header-right">
+      <span class="breadcrumb">
+       <a routerLink="/owner-dashboard">Owner Dashboard</a>
+      </span>
+      <div class="profile-icon">
+        <i class="fa fa-user"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="page-heading">
+      <h1>Add New Car</h1>
+      <p>Add your vehicle details to make it available for booking.</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+
+      <form (ngSubmit)="saveCar()" #carForm="ngForm">
+
+        <!-- Car Details -->
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Car Name <span>*</span></label>
+            <input
+              type="text"
+              name="carName"
+              [(ngModel)]="carData.carName"
+              placeholder="Enter car name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Model Name <span>*</span></label>
+            <input
+              type="text"
+              name="modelName"
+              [(ngModel)]="carData.modelName"
+              placeholder="Enter model name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Brand Name <span>*</span></label>
+            <input
+              type="text"
+              name="brandName"
+              [(ngModel)]="carData.brandName"
+              placeholder="Enter brand name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Car Type <span>*</span></label>
+            <select name="carType" [(ngModel)]="carData.carType" required>
+              <option value="" disabled>Select car type</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Luxury">Luxury</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Engine Type <span>*</span></label>
+            <select name="engineType" [(ngModel)]="carData.engineType" required>
+              <option value="" disabled>Select engine type</option>
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Electric">Electric</option>
+              <option value="CNG">CNG</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Seating Arrangement <span>*</span></label>
+            <select name="sittingArrangement"
+                    [(ngModel)]="carData.sittingArrangement" required>
+              <option value="" disabled>Select seating capacity</option>
+              <option value="2 Seats">2 Seats</option>
+              <option value="4 Seats">4 Seats</option>
+              <option value="5 Seats">5 Seats</option>
+              <option value="7 Seats">7 Seats</option>
+              <option value="8 Seats">8 Seats</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Transmission <span>*</span></label>
+            <select name="transmission"
+                    [(ngModel)]="carData.transmission" required>
+              <option value="" disabled>Select transmission</option>
+              <option value="Manual">Manual</option>
+              <option value="Automatic">Automatic</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Rental Price per Day <span>*</span></label>
+            <div class="price-input">
+              <span>₹</span>
+              <input
+                type="number"
+                name="rentalPrice"
+                [(ngModel)]="carData.rentalPrice"
+                placeholder="Enter price per day"
+                min="1"
+                required>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Image Upload -->
+        <div class="image-section">
+          <label class="section-label">Car Image <span>*</span></label>
+
+          <div class="upload-area">
+
+            <div class="upload-content" *ngIf="!imagePreview">
+              <div class="upload-icon">↑</div>
+              <h3>Upload car image</h3>
+              <p>Click to browse or drag and drop your image here</p>
+              <small>JPG, JPEG or PNG (Maximum 5 MB)</small>
+            </div>
+
+            <div class="image-preview" *ngIf="imagePreview">
+              <img [src]="imagePreview" alt="Car preview">
+              <button type="button" class="remove-image"
+                      (click)="removeImage()">Remove Image</button>
+            </div>
+
+            <input
+              type="file"
+              id="carImage"
+              accept="image/png,image/jpeg"
+              (change)="onImageSelected($event)">
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="availability-section">
+          <div>
+            <h3>Car Availability</h3>
+            <p>Make this car available for customer bookings.</p>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" name="available"
+                   [(ngModel)]="carData.available">
+            <span class="slider"></span>
+          </label>
+
+          <span class="availability-text">
+            {{ carData.available ? 'Available for booking' : 'Not available' }}
+          </span>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="cancel()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-btn"
+                  [disabled]="carForm.invalid || !selectedImage">
+            Save Car
+          </button>
+        </div>
+
+        <p class="form-note">You can update these details later.</p>
+
+      </form>
+    </div>
+
+  </main>
+</div>
